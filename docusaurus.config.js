@@ -90,6 +90,12 @@ async function createConfig() {
               ],
             },
             {
+              title: 'Project',
+              items: [
+                { label: 'Brand assets', to: '/brand' },
+              ],
+            },
+            {
               title: 'TU/e',
               items: [
                 {

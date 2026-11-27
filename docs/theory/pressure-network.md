@@ -11,7 +11,7 @@ import Derivation from '@site/src/components/Derivation';
 
 A one-dimensional flow model is developed to predict the flow rates in the various sections of the wind tunnel. In this one-dimensional model, the flow is characterized by the volumetric flow rates, $Q_i$, in each section and the static pressure at each section interface, $p_i$ (red nodes). Pressures and velocities represent spatial means over the cross-section area. Non-uniformities such as boundary layers, velocity deficits, and secondary flows are not resolved individually [(Barlow et al., 1999)](/theory/references#barlow1999).
 
-![Schematic overview PROTOFLOW.](/img/ProtoFlowSchematic-with-pressures.png)
+![Schematic overview ProtoFlow.](/img/ProtoFlowSchematic-with-pressures.png)
 
 | Symbol | Meaning |
 |--------|---------|
@@ -50,7 +50,7 @@ where it is assumed that the dynamic pressure does not change over the fan ($q_6
 
 ## Mass-balance equations
 
-Although PROTOFLOW is a nearly closed circuit, imperfections introduce small leaks between the tunnel interior and the surrounding atmosphere. Even though the resulting mass flows are small compared to the main circulation, they have a disproportionate pressure effect. In a perfectly sealed circuit, the absolute pressure distribution would be entirely indeterminate, whereas even minor leakage anchors the absolute level.
+Although ProtoFlow is a nearly closed circuit, imperfections introduce small leaks between the tunnel interior and the surrounding atmosphere. Even though the resulting mass flows are small compared to the main circulation, they have a disproportionate pressure effect. In a perfectly sealed circuit, the absolute pressure distribution would be entirely indeterminate, whereas even minor leakage anchors the absolute level.
 
 For each passive section the leakage is modeled as
 
@@ -142,7 +142,7 @@ The model curves in the performance diagram are extrapolated beyond the manufact
 
 #### Installed fan pressure rise
 
-The catalogue characteristic $\Delta p_\text{cat}$ is measured by the manufacturer on a standardized test rig, with uniform, swirl-free inflow and a straight outlet duct. In PROTOFLOW, the fan is installed differently: it draws its flow directly from the flexible sleeve, and a screen is mounted at its outlet. The pressure rise that the installed fan actually delivers is therefore lower than the catalogue value. This is modeled as an internal loss of the fan section:
+The catalogue characteristic $\Delta p_\text{cat}$ is measured by the manufacturer on a standardized test rig, with uniform, swirl-free inflow and a straight outlet duct. In ProtoFlow, the fan is installed differently: it draws its flow directly from the flexible sleeve, and a screen is mounted at its outlet. The pressure rise that the installed fan actually delivers is therefore lower than the catalogue value. This is modeled as an internal loss of the fan section:
 
 $$
 \Delta p_\text{fan}(Q_\text{fan},n) = \Delta p_\text{cat}(Q_\text{fan},n) - K_6\,q_6,
@@ -166,7 +166,7 @@ $$
 
 now with the wire Reynolds number $Re_{t_\text{sc}} = \rho V_6\,t_\text{sc}/\mu$ based on the fan velocity $V_6 = Q_6/A_6$. Since $A_6 \approx 0.4\,A_1$, the velocity at the outlet screen is about 2.5 times higher than in the settling chamber, and the dynamic pressure about 6.4 times higher. A single screen at this location therefore causes a larger pressure loss than the three settling-chamber screens together. The wire Reynolds number is correspondingly higher, $Re_{t_\text{sc}} \approx 150$–$350$; in this range the approximation of $K_\text{Rn}$ deviates by at most 2.5% from the exact expression, which changes $K_{\text{sc},6}$ by less than 1%. It is assumed that the screen is located upstream of pressure tap P7, so that its loss is part of the measured fan section.
 
-**System effect.** A fan installed with non-ideal inlet or outlet conditions delivers less pressure than its catalogue characteristic; this deficit is known as the *system effect* ([AMCA 201, 2002](/theory/references#amca201)). It is expressed as a multiple of the fan dynamic pressure, which is the same scaling as a regular loss. For centrifugal fans, non-uniform inflow is the most important contribution. In PROTOFLOW, the flexible sleeve is located directly upstream of the fan inlet: the separated jet formed by the sleeve obstruction needs approximately 6–8 step heights to reattach, which is longer than the remaining length of the sleeve, so the fan receives a distorted inflow. The flanges around the fan cause additional small losses, estimated at $K \approx 0.1$–$0.25$ in total, which are included in $K_\text{se}$.
+**System effect.** A fan installed with non-ideal inlet or outlet conditions delivers less pressure than its catalogue characteristic; this deficit is known as the *system effect* ([AMCA 201, 2002](/theory/references#amca201)). It is expressed as a multiple of the fan dynamic pressure, which is the same scaling as a regular loss. For centrifugal fans, non-uniform inflow is the most important contribution. In ProtoFlow, the flexible sleeve is located directly upstream of the fan inlet: the separated jet formed by the sleeve obstruction needs approximately 6–8 step heights to reattach, which is longer than the remaining length of the sleeve, so the fan receives a distorted inflow. The flanges around the fan cause additional small losses, estimated at $K \approx 0.1$–$0.25$ in total, which are included in $K_\text{se}$.
 
 As no reliable correlation exists for this specific installation, $K_\text{se}$ is calibrated such that the model reproduces the measured test-section velocity. The calibrated value is large compared to typical system-effect factors of order 1–2, which indicates that it also absorbs other model uncertainties, for example a deformation of the flexible sleeve under suction or a deviation from the catalogue characteristic.
 
@@ -259,7 +259,7 @@ K_{\text{Rn}} = 0.785\left(1 + \frac{Re_{t_{\text{sc},j}}}{241}\right)^{\!-4} + 
 \;\approx\; 1 + \frac{a_\text{sc}}{Re_{t_{\text{sc},j}}},
 $$
 
-where the approximation with $a_\text{sc} = 19$ is accurate to within 1% over $Re_{t_{\text{sc},j}} = 40$–$150$, the range covered by the PROTOFLOW operating envelope.
+where the approximation with $a_\text{sc} = 19$ is accurate to within 1% over $Re_{t_{\text{sc},j}} = 40$–$150$, the range covered by the ProtoFlow operating envelope.
 
 <Derivation title="Settling chamber loss coefficient">
 

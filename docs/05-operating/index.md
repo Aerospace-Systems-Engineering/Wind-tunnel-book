@@ -7,7 +7,7 @@ slug: /operating
 
 import Quiz from '@site/src/components/Quiz';
 
-# Operating PROTOFLOW
+# Operating ProtoFlow
 
 This chapter covers everything you need to conduct a safe and successful experiment: safety rules, prototype design guidelines, model mounting, running the tunnel, and acquiring data.
 

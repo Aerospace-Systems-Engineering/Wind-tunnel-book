@@ -15,7 +15,7 @@ import React, { useState } from 'react';
  * import Quiz from '@site/src/components/Quiz';
  *
  * <Quiz
- *   question="What is the test-section cross-section of PROTOFLOW?"
+ *   question="What is the test-section cross-section of ProtoFlow?"
  *   options={['250 × 250 mm', '500 × 500 mm', '1000 × 1000 mm']}
  *   correct={1}
  *   feedback="The test section measures 500 × 500 mm, giving a hydraulic diameter of 0.5 m."

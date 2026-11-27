@@ -1,0 +1,70 @@
+---
+title: Brand assets
+description: ProtoFlow logos and colors
+---
+
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+export const Asset = ({file, children}) => (
+  <a href={useBaseUrl(`/brand/${file}`)} download>{children}</a>
+);
+
+export const Preview = ({file, alt, dark}) => (
+  <div className={dark ? 'brand-preview brand-preview--dark' : 'brand-preview'}>
+    <img src={useBaseUrl(`/brand/${file}`)} alt={alt} />
+  </div>
+);
+
+export const Swatch = ({hex}) => (
+  <span className="brand-swatch" style={{backgroundColor: hex}} />
+);
+
+# Brand assets
+
+This page collects the ProtoFlow name, colors, typography and logos. Use the SVG files wherever possible, since they scale without loss of quality. The PNG files are provided at 75, 150, 300 and 600 dpi for applications that do not accept vector graphics.
+
+## Name
+
+In text, write the name as **ProtoFlow**, with a capital P and a capital F. This applies to running text, headings, captions and slides. The capitals in the logos are part of the artwork and are not used in text.
+
+## Colors
+
+| | Color | RAL | Hex | RGB |
+|---|-------|-----|-----|-----|
+| <Swatch hex="#1f3855" /> | Blue | RAL 5003 (sapphire blue) | `#1F3855` | 31, 56, 85 |
+| <Swatch hex="#a1a1a0" /> | Gray | RAL 9006 (white aluminum) | `#A1A1A0` | 161, 161, 160 |
+
+The RAL codes apply to paint and physical objects, and the hex and RGB values apply to screen and print media. Both colors are fully opaque.
+
+## Typography
+
+The lettering in the logos is set in **Verdana Bold**. Use the same font for headings that accompany the logo, for example on posters and slides. Verdana is included with Windows and macOS. Where it is not available, use Arial Bold instead.
+
+The text in the logo SVG files has been converted to outlines, so the logos display identically without Verdana installed. Editable versions with live text are available for the <Asset file="source/ProtoFlow_landscape.svg">landscape</Asset> and <Asset file="source/ProtoFlow_square.svg">square</Asset> logos.
+
+## Logos
+
+### Icon
+
+<Preview file="ProtoFlowI_icon_75.png" alt="ProtoFlow icon" />
+
+Blue icon on a transparent background.
+
+<Asset file="ProtoFlow_icon.svg">SVG</Asset> · PNG <Asset file="ProtoFlowI_icon_75.png">75 dpi</Asset> · <Asset file="ProtoFlowI_icon_150.png">150 dpi</Asset> · <Asset file="ProtoFlowI_icon_300.png">300 dpi</Asset> · <Asset file="ProtoFlowI_icon_600.png">600 dpi</Asset>
+
+### Landscape
+
+<Preview file="ProtoFlow_landscape_75.png" alt="ProtoFlow landscape logo" />
+
+Blue logo with name on a transparent background.
+
+<Asset file="ProtoFlow_landscape.svg">SVG</Asset> · PNG <Asset file="ProtoFlow_landscape_75.png">75 dpi</Asset> · <Asset file="ProtoFlow_landscape_150.png">150 dpi</Asset> · <Asset file="ProtoFlow_landscape_300.png">300 dpi</Asset> · <Asset file="ProtoFlow_landscape_600.png">600 dpi</Asset>
+
+### Square
+
+<Preview file="ProtoFlow_square_75.png" alt="ProtoFlow square logo" dark />
+
+Gray logo on a blue background.
+
+<Asset file="ProtoFlow_square.svg">SVG</Asset> · PNG <Asset file="ProtoFlow_square_75.png">75 dpi</Asset> · <Asset file="ProtoFlow_square_150.png">150 dpi</Asset> · <Asset file="ProtoFlow_square_300.png">300 dpi</Asset> · <Asset file="ProtoFlow_square_600.png">600 dpi</Asset>
+
