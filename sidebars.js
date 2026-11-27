@@ -44,6 +44,17 @@ const sidebars = {
       label: 'Wind tunnel model',
     },
     {
+      type: 'category',
+      label: 'Sensors',
+      items: [
+        {
+          type: 'doc',
+          id: 'theory/sensors/pressure-sensor',
+          label: 'Pressure sensors',
+        },
+      ],
+    },
+    {
       type: 'doc',
       id: 'theory/references',
       label: 'References',
