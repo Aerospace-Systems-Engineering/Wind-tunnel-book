@@ -131,7 +131,7 @@ A model placed in a closed test section displaces part of the flow cross-section
 
 When a body is immersed in a flow, the surrounding fluid exerts a net force on it through two mechanisms: the pressure distribution over the body surface and the tangential viscous shear stresses. For an aerodynamic body such as an airfoil, it is natural to decompose this resultant force into two components defined relative to the free-stream velocity $V_\infty$.
 
-![Test section schematic](/img/test_section.svg)
+<img src={require("@site/static/img/test_section.png").default} alt="Test section schematic" style={{display: "block", width: "100%", maxWidth: "600px", margin: "0 auto"}} />
 
 As illustrated above, the *lift* $L$ acts perpendicular to $V_\infty$ and the *drag* $D$ acts parallel to it. In a closed test section, the model is usually mounted on a sting attached to one of the walls. The sting transmits the aerodynamic loads to an internal balance or load cell that resolves them into lift and drag components.
 
