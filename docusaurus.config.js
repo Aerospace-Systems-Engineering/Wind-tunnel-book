@@ -35,6 +35,8 @@ async function createConfig() {
           docs: {
             sidebarPath: require.resolve('./sidebars.js'),
             routeBasePath: '/', // Docs served from site root
+            editUrl:
+              'https://github.com/Aerospace-Systems-Engineering/Wind-tunnel-book/edit/main/',
             remarkPlugins: [remarkMath],
             rehypePlugins: [rehypeKatex],
           },
@@ -92,6 +94,7 @@ async function createConfig() {
             {
               title: 'Project',
               items: [
+                { label: 'Contribute', to: '/contribute' },
                 { label: 'Brand assets', to: '/brand' },
               ],
             },
@@ -105,7 +108,7 @@ async function createConfig() {
               ],
             },
           ],
-          copyright: `Built with Docusaurus.`,
+          copyright: `Text and figures licensed under CC BY 4.0, code under MIT. Built with Docusaurus.`,
         },
         prism: {
           theme: prismThemes.github,

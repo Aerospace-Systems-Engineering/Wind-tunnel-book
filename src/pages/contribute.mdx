@@ -1,0 +1,265 @@
+---
+title: Contribute
+description: How to contribute text, figures, scripts and corrections to the PROTOFLOW documentation
+---
+
+# Contribute
+
+This documentation is written by the people who build and use PROTOFLOW, and contributions are welcome. You can fix a typo, correct a value, improve an explanation, add a figure, or write a complete new section. Everything is managed on [GitHub](https://github.com/Aerospace-Systems-Engineering/Wind-tunnel-book) through *pull requests*: you propose a change, it is reviewed, and once it is approved it appears on this website automatically.
+
+There are two ways to contribute. Pick the one that matches the size of your change.
+
+| | Route | Suited for | What you need |
+|---|-------|-----------|---------------|
+| **A** | [Edit in the browser](#route-a-edit-in-the-browser) | Typos, a wrong value, rewording a sentence or paragraph | A GitHub account |
+| **B** | [Work on your own computer](#route-b-work-on-your-own-computer) | New sections, figures, equations, scripts, anything spanning several files | A GitHub account, Git, Node.js and an editor |
+
+If you are unsure whether something is worth changing, or you found an error but do not want to fix it yourself, [open an issue](https://github.com/Aerospace-Systems-Engineering/Wind-tunnel-book/issues/new) and describe what you found.
+
+## Route A: edit in the browser
+
+1. Go to the page you want to change and click **Edit this page** at the bottom.
+2. GitHub opens the source file of that page. If this is your first contribution, GitHub asks you to **fork** the repository. A fork is your personal copy of the repository on GitHub. Accept this.
+3. Make your change in the editor. The text is written in Markdown. Click the **Preview** tab to check the result.
+4. Click **Commit changes...**, write a short description of what you changed (for example "Fix fan diameter in chapter 3"), and click **Propose changes**.
+5. GitHub shows an overview of your change. Click **Create pull request**, fill in the checklist in the description, and click **Create pull request** again.
+
+That's all. You can follow the review on the pull request page, and you will get a notification when there are comments.
+
+:::note
+The preview in the GitHub editor does not show equations or some of the formatting the same way this website does. That is fine for small edits. For anything involving equations or figures, use route B so you can check the result.
+:::
+
+## Route B: work on your own computer
+
+This route takes some setup the first time, but after that each contribution follows the same steps. The commands below are entered in a terminal: *Terminal* on macOS and Linux, *Git Bash* on Windows (installed together with Git).
+
+### One-time setup
+
+**1. Install the tools.**
+
+- [Git](https://git-scm.com/downloads).
+- [Node.js](https://nodejs.org/), version 20 or newer. Check your version with `node --version`.
+- A text editor. [Visual Studio Code](https://code.visualstudio.com/) works well and has built-in Git support.
+- [Python](https://www.python.org/downloads/) 3, only if you will write or run scripts that generate figures.
+
+**2. Fork the repository.** Go to the [repository on GitHub](https://github.com/Aerospace-Systems-Engineering/Wind-tunnel-book) and click **Fork** at the top right, then **Create fork**. You now have your own copy at `https://github.com/YOUR-USERNAME/Wind-tunnel-book`. You will push your changes to this copy, and propose them to the original repository from there. You do not need write access to the original repository.
+
+**3. Clone your fork to your computer.** Replace `YOUR-USERNAME` with your GitHub username:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/Wind-tunnel-book.git
+cd Wind-tunnel-book
+```
+
+**4. Connect your copy to the original repository.** Your clone knows about your fork, which Git calls `origin`. It also needs to know about the original repository, which we call `upstream`, so that you can pick up changes made by others:
+
+```bash
+git remote add upstream https://github.com/Aerospace-Systems-Engineering/Wind-tunnel-book.git
+git remote -v
+```
+
+The second command should list both `origin` (your fork) and `upstream` (the original).
+
+**5. Install the dependencies and start the website.**
+
+```bash
+npm install
+npm start
+```
+
+After a short while, your browser opens the website at `http://localhost:3000/Wind-tunnel-book/`. This local version updates automatically every time you save a file. Stop it with <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal.
+
+### Each contribution
+
+Follow these steps every time you start a new contribution. Do them in this order, and do not skip the first two.
+
+**1. Get the latest version of the original repository.**
+
+```bash
+git switch main
+git pull upstream main
+git push origin main
+```
+
+This updates your `main` branch with everything that was added since your last contribution, and keeps your fork on GitHub up to date as well.
+
+**2. Create a branch for your change.** A branch keeps your change separate from `main`. Give it a short name that describes the change:
+
+```bash
+git switch -c fix-fan-diameter
+```
+
+:::warning
+Never make changes directly on `main`. Always create a new branch first, one branch per contribution. If you forgot, see [I made my changes on main](#i-made-my-changes-on-main).
+:::
+
+**3. Make your changes.** Start the local website with `npm start` and edit the files. See [Where things go](#where-things-go) for which files to edit. Check the result in your browser as you go.
+
+**4. Check that the website builds.** Stop `npm start` and run:
+
+```bash
+npm run build
+```
+
+This performs the same check that GitHub runs on your pull request. It fails on broken links and on errors in the Markdown or equations. If it reports `[SUCCESS]` at the end, you are good to go. If not, the message tells you which file has the problem.
+
+**5. Commit your changes.** First look at what you changed:
+
+```bash
+git status
+```
+
+Then add the files and commit them with a short message that says what you did:
+
+```bash
+git add docs/03-windtunnel/index.md static/img/fan_curve.png scripts/fan_curve.py
+git commit -m "Add measured fan curve to chapter 3"
+```
+
+List the files you changed one by one rather than using `git add .`, so that you do not accidentally include files that do not belong in the repository. You can make several commits on the same branch.
+
+**6. Push your branch to your fork.**
+
+```bash
+git push -u origin fix-fan-diameter
+```
+
+**7. Open a pull request.** Go to your fork on GitHub. A yellow banner appears with a **Compare & pull request** button. Click it. Check that the pull request goes from your branch to `main` of `Aerospace-Systems-Engineering/Wind-tunnel-book`. Give it a clear title, describe what you changed and why, fill in the checklist, and click **Create pull request**.
+
+### After you open the pull request
+
+- **Automatic check.** GitHub builds the website with your changes. After a few minutes a green check mark or a red cross appears on the pull request. If it is red, click **Details** to see the error, fix it on your computer, and commit and push again.
+- **Review.** A maintainer reads your change and may ask questions or request changes. To update your pull request, make the changes on the same branch, then commit and push again with `git push`. The pull request updates automatically. Do not open a new pull request for this.
+- **Merge.** Once the pull request is approved, the maintainer merges it. The website is updated a few minutes later.
+- **Clean up.** After the merge, you can delete your branch:
+
+  ```bash
+  git switch main
+  git pull upstream main
+  git push origin main
+  git branch -d fix-fan-diameter
+  ```
+
+## Where things go
+
+| What | Where | Notes |
+|------|-------|-------|
+| User guide chapters | `docs/01-introduction/` to `docs/06-references/` | One `index.md` per chapter |
+| Technical reference pages | `docs/theory/` | |
+| New pages | A new `.md` file in the right folder | Also add it to `sidebars.js`, otherwise it does not appear in the menu |
+| Images and figures | `static/img/` | Refer to them as `/img/name.png` |
+| Source files of figures | `static/img/`, next to the exported figure | For example `.drawio` or editable `.svg` files |
+| Scripts that generate figures | `scripts/` | See [Figures and scripts](#figures-and-scripts) |
+| Code for download (for example Arduino sketches) | `static/code/` | Refer to them as `/code/name.ino` |
+| References | `docs/06-references/index.md` for the user guide, `docs/theory/references.md` for the technical reference | |
+
+### Text
+
+Pages are written in Markdown. Every page starts with a header between `---` lines, called the front matter. Copy it from an existing page in the same folder and adapt it.
+
+Write in American English (*color*, *behavior*, *analyze*). Write the name as **PROTOFLOW** in capitals, and use the full name **PROTOFLOW Wind Tunnel** at the first mention, as described on the [brand page](/brand). Use SI units.
+
+### Equations
+
+Equations are written in LaTeX notation. Use `$...$` for inline math and a `$$` block for displayed equations:
+
+```markdown
+The Reynolds number is $Re = \rho V D_h / \mu$, and the pressure drop follows from
+
+$$
+\Delta p = f\,\frac{L}{D_h}\,\frac{1}{2}\rho V^2.
+$$
+```
+
+Define every symbol the first time it is used.
+
+### Figures and scripts
+
+Every figure you add should be reproducible. If a figure is generated by a script, for example a plot of measurement data or a correlation, add the script to `scripts/` together with the figure. If it is drawn by hand, add the editable source file next to the exported figure in `static/img/`. A photo needs neither.
+
+For scripts:
+
+- Start the script with a short description of what it plots and where it writes its output. See `scripts/petukhov_plot.py` for an example.
+- Write the output directly to `static/img/`, and run the script from the repository root, for example `python scripts/petukhov_plot.py`.
+- Put input data next to the script, so that someone else can run it without asking you for files.
+- If your script needs a Python package that is not yet listed in `scripts/requirements.txt`, add it there. Install all packages with `pip install -r scripts/requirements.txt`.
+
+Include a figure in a page with
+
+```markdown
+![Short description of the figure](/img/fan_curve.png)
+```
+
+The description is shown when the image cannot be loaded and is read aloud by screen readers.
+
+### References
+
+Add the full reference to the appropriate references page with an anchor, and cite it in the text with a link to that anchor. Follow the format of the existing entries:
+
+```markdown
+<span id="white2016"></span>
+White, F.M. (2016). *Fluid Mechanics*, 8th ed. McGraw-Hill Education.
+```
+
+```markdown
+... the *Petukhov correlation* ([White, 2016](/theory/references#white2016))
+```
+
+## License
+
+The text and figures of this documentation are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the code and scripts under the [MIT License](https://opensource.org/license/mit). The PROTOFLOW logos are excluded. See the `LICENSE.md` file in the repository for the details.
+
+By opening a pull request, you agree that your contribution is published under these same licenses. Your contribution is recorded in the Git history, which serves as the record of who contributed what.
+
+Only add material that you made yourself or that you are allowed to share under these licenses. Do not copy figures or text from books, papers or datasheets. Make your own version, and cite the source.
+
+## Troubleshooting
+
+### `npm start` or `npm install` fails
+
+Check your Node.js version with `node --version`. It must be 20 or newer. If it is, delete the `node_modules` folder and run `npm install` again.
+
+### The build fails on a broken link
+
+The error message names the page that contains the broken link and the link itself. Links to other pages in this documentation start with `/` and use the page address as shown in your browser, without `/Wind-tunnel-book`. For example, `/theory/references` and not `../theory/references.md`.
+
+### I made my changes on main
+
+As long as you have not committed yet, simply create a branch now. Your changes come along:
+
+```bash
+git switch -c my-change
+```
+
+If you already committed on `main`, create a branch at your current position, and then reset `main` to the original repository:
+
+```bash
+git branch my-change
+git fetch upstream
+git reset --hard upstream/main
+git switch my-change
+```
+
+Your commits are now on `my-change`, and `main` matches the original repository again. If you already pushed `main` to your fork, run `git push --force origin main` after the reset.
+
+### My pull request has conflicts
+
+This means someone else changed the same lines while you were working. Update your branch with the latest version:
+
+```bash
+git switch main
+git pull upstream main
+git switch my-change
+git merge main
+```
+
+Git marks the conflicting lines in the files with `<<<<<<<`, `=======` and `>>>>>>>`. Edit the files to keep the right version, remove the markers, and then:
+
+```bash
+git add path/to/the/file.md
+git commit
+git push
+```
+
+If you get stuck, ask for help in the pull request. That is what it is there for.
