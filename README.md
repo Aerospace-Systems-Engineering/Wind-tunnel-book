@@ -9,3 +9,4 @@ Contributions are welcome. See the [Contribute](https://aerospace-systems-engine
 ## License
 
 Text and figures are licensed under CC BY 4.0, code and scripts under MIT. See [LICENSE.md](LICENSE.md).
+
