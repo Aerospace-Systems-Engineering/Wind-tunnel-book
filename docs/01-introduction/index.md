@@ -7,7 +7,7 @@ slug: /
 
 # Introduction
 
-![The PROTOFLOW Wind Tunnel at TU/e.](/img/Cover.jpeg)
+![Drawing of the PROTOFLOW Wind Tunnel.](/img/protoflow_drawing.png)
 
 Flows shape the performance of many engineered systems. They determine how much lift an aircraft produces and how efficiently a car moves through the air, but they are equally important in a wide range of mechanical engineering applications, including heat exchangers, ventilation systems, turbomachinery, energy systems, and electronic cooling. In many cases, the behavior of a fluid directly determines a system's efficiency, reliability, and operating limits.
 
