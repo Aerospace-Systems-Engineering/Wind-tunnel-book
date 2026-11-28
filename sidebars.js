@@ -24,7 +24,7 @@ const sidebars = {
     {
       type: 'doc',
       id: 'operating/index',
-      label: '5. Operating ProtoFlow',
+      label: '5. Operating PROTOFLOW',
     },
     {
       type: 'doc',

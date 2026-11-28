@@ -7,7 +7,7 @@ slug: /theory/sensors/pressure-sensor
 
 # Pressure sensors
 
-ProtoFlow uses Würth WSEN-PDUS differential pressure sensors with a range of ±1 kPa, mounted on the Würth evaluation board (EV-board) 2513254510192. The sensors are read out over I²C through a custom multiplexer PCB, so that up to 64 sensors can be connected to a single Arduino. This page documents the sensor specifications, the multiplexer PCB, the wiring and the Arduino readout.
+PROTOFLOW uses Würth WSEN-PDUS differential pressure sensors with a range of ±1 kPa, mounted on the Würth evaluation board (EV-board) 2513254510192. The sensors are read out over I²C through a custom multiplexer PCB, so that up to 64 sensors can be connected to a single Arduino. This page documents the sensor specifications, the multiplexer PCB, the wiring and the Arduino readout.
 
 The specifications are taken from the Würth *User manual WSEN-PDUS* rev. 2.1 (October 2024), the *User manual EV-board PDUS 25132545xxx9x* rev. 2.1, and datasheet 2513130810102.
 

@@ -7,7 +7,7 @@ async function createConfig() {
   const rehypeKatex = (await import('rehype-katex')).default;
 
   return {
-    title: 'ProtoFlow',
+    title: 'PROTOFLOW Wind Tunnel',
     tagline: 'Rapid Prototyping Wind Tunnel — Documentation',
     favicon: 'img/protoflow-logo.svg',
 
@@ -51,9 +51,9 @@ async function createConfig() {
       ({
         image: 'img/protoflow-logo.svg',
         navbar: {
-          title: 'ProtoFlow',
+          title: 'PROTOFLOW Wind Tunnel',
           logo: {
-            alt: 'ProtoFlow Logo',
+            alt: 'PROTOFLOW Logo',
             src: 'img/protoflow-logo.svg',
           },
           items: [
@@ -86,7 +86,7 @@ async function createConfig() {
                 { label: 'Wind Tunnel Fundamentals', to: '/fundamentals' },
                 { label: 'The Wind Tunnel', to: '/windtunnel' },
                 { label: 'Instrumentation', to: '/instrumentation' },
-                { label: 'Operating ProtoFlow', to: '/operating' },
+                { label: 'Operating PROTOFLOW', to: '/operating' },
               ],
             },
             {

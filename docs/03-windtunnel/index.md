@@ -1,7 +1,7 @@
 ---
 id: index
-title: The ProtoFlow Tunnel
-sidebar_label: The ProtoFlow Tunnel
+title: The Wind Tunnel
+sidebar_label: The Wind Tunnel
 slug: /windtunnel
 ---
 
@@ -9,13 +9,13 @@ import Quiz from '@site/src/components/Quiz';
 
 # The Wind Tunnel
 
-This chapter describes the ProtoFlow wind tunnel: its layout, its components, and the design choices behind them.
+This chapter describes the PROTOFLOW Wind Tunnel: its layout, its components, and the design choices behind them.
 
 ## Overall layout
 
-ProtoFlow is a **closed-circuit** wind tunnel. Air circulates continuously around a loop rather than being drawn from the room. The circuit lies in a single vertical plane, with the return leg stacked above the test section to minimise floor area.
+PROTOFLOW is a **closed-circuit** wind tunnel. Air circulates continuously around a loop rather than being drawn from the room. The circuit lies in a single vertical plane, with the return leg stacked above the test section to minimise floor area.
 
-![Schematic overview of the ProtoFlow wind tunnel circuit, with numbered components.](/img/ProtoFlowSchematic.png)
+![Schematic overview of the PROTOFLOW circuit, with numbered components.](/img/ProtoFlowSchematic.png)
 
 The flow path, starting from the settling chamber:
 
@@ -48,7 +48,7 @@ The test section walls are transparent so that models can be observed and the ho
 
 ## The fan
 
-ProtoFlow uses a **Ventomatic AEC 710/4D** centrifugal fan:
+PROTOFLOW uses a **Ventomatic AEC 710/4D** centrifugal fan:
 
 - Impeller diameter: 710 mm
 - Maximum power: 7.5 kW
@@ -65,7 +65,7 @@ where $C$ is a constant determined from the fan operating point. This gives a si
 
 ## Corner vanes
 
-Because the circuit makes three 90° turns, each corner contains a **vane cascade** to guide the flow around the bend without separation. ProtoFlow uses the **SA070.61** profile (Sahlin & Johansson, 1991):
+Because the circuit makes three 90° turns, each corner contains a **vane cascade** to guide the flow around the bend without separation. PROTOFLOW uses the **SA070.61** profile (Sahlin & Johansson, 1991):
 
 - Chord: $c = 162.6$ mm
 - Spacing-to-chord ratio: $d/c = 0.61$
