@@ -76,14 +76,14 @@ The pressure-network model is characterized by a set of dimensionless loss and l
 
 | # | Component | Inlet area $A_i$ [$\text{mm}^2$] | Loss coefficient $K_i$ | Leakage coefficient $\Lambda_i$ [-] |
 |:---:|:---|:---|:---|:---|
-| 1 | Settling chamber | 1,000,000 | $1.50 + 0.85/Q_1 + 2.35\,Q_1^{-1/2}$ |   |
+| 1 | Settling chamber | 1,000,000 | $2.00 + 1.13/Q_1 + 2.35\,Q_1^{-1/2}$ |   |
 | 2 | Contraction | 1,000,000 | $0.80$ |   |
 | 3 | Test section | 250,000 | $0.0336\,Q_3^{-0.214}$ | $6.1\times10^{-3}$ |
 | 4 | Diffuser 1 | 250,000 | $0.02445\,Q_4^{-0.214} + 0.0307$ |   |
 | 5 | Flexible sleeve | 395,900 | $0.44$ |   |
 | 6 | Fan | 395,900 | $0.50 + 0.11/Q_6 + K_\text{se}$ (internal, see below) | 0  |
 | 7 | Diffuser 2 | 393,300 | $0.01846\,Q_7^{-0.214} + 0.00683$ | $1.22\times10^{-3}$ |
-| 8 | Corner 1 | 491,401 | $0.042$ | $6.1\times10^{-4}$ |
+| 8 | Corner 1 | 491,401 | $0.037$ | $6.1\times10^{-4}$ |
 | 9 | Diffuser 3 | 491,401 | $0.05032\,Q_9^{-0.214} + 0.0342$ |   |
 | 10 | Corner 2 | 1,000,000 | $0.042$ | $6.1\times10^{-4}$ |
 | 11 | Vertical return duct | 1,000,000 | $0.00585\,Q_{11}^{-0.214}$ | $6.1\times10^{-4}$ |
@@ -93,7 +93,7 @@ The pressure-network model is characterized by a set of dimensionless loss and l
 
 - In the table above all flow rates $Q_i$ are in $\text{m}^3/\text{s}$.
 - The test-section coefficient $K_3$ corresponds to an empty test section ($K_\text{model} = 0$).
-- The fan coefficient $K_6$ is an internal loss of the installed fan: it is subtracted from the catalogue pressure rise (see [Installed fan pressure rise](#installed-fan-pressure-rise)). The system-effect coefficient $K_\text{se} \approx 4.12$ is calibrated on measurements.
+- The fan coefficient $K_6$ is an internal loss of the installed fan: it is subtracted from the catalogue pressure rise (see [Installed fan pressure rise](#installed-fan-pressure-rise)). The system-effect coefficient $K_\text{se} \approx 4.03$ is calibrated on measurements.
 
 :::
 
@@ -164,7 +164,7 @@ K_{\text{sc},6} = K_{\text{Rn}}\,\sigma_\text{sc} + \left(\frac{\sigma_\text{sc}
 K_{\text{Rn}} \approx 1 + \frac{a_\text{sc}}{Re_{t_\text{sc}}},
 $$
 
-now with the wire Reynolds number $Re_{t_\text{sc}} = \rho V_6\,t_\text{sc}/\mu$ based on the fan velocity $V_6 = Q_6/A_6$. Since $A_6 \approx 0.4\,A_1$, the velocity at the outlet screen is about 2.5 times higher than in the settling chamber, and the dynamic pressure about 6.4 times higher. A single screen at this location therefore causes a larger pressure loss than the three settling-chamber screens together. The wire Reynolds number is correspondingly higher, $Re_{t_\text{sc}} \approx 150$–$350$; in this range the approximation of $K_\text{Rn}$ deviates by at most 2.5% from the exact expression, which changes $K_{\text{sc},6}$ by less than 1%. It is assumed that the screen is located upstream of pressure tap P7, so that its loss is part of the measured fan section.
+now with the wire Reynolds number $Re_{t_\text{sc}} = \rho V_6\,t_\text{sc}/\mu$ based on the fan velocity $V_6 = Q_6/A_6$. Since $A_6 \approx 0.4\,A_1$, the velocity at the outlet screen is about 2.5 times higher than in the settling chamber, and the dynamic pressure about 6.4 times higher. A single screen at this location therefore causes a larger pressure loss than the four settling-chamber screens together. The wire Reynolds number is correspondingly higher, $Re_{t_\text{sc}} \approx 150$–$350$; in this range the approximation of $K_\text{Rn}$ deviates by at most 2.5% from the exact expression, which changes $K_{\text{sc},6}$ by less than 1%. It is assumed that the screen is located upstream of pressure tap P7, so that its loss is part of the measured fan section.
 
 **System effect.** A fan installed with non-ideal inlet or outlet conditions delivers less pressure than its catalogue characteristic; this deficit is known as the *system effect* ([AMCA 201, 2002](/theory/references#amca201)). It is expressed as a multiple of the fan dynamic pressure, which is the same scaling as a regular loss. For centrifugal fans, non-uniform inflow is the most important contribution. In PROTOFLOW, the flexible sleeve is located directly upstream of the fan inlet: the separated jet formed by the sleeve obstruction needs approximately 6–8 step heights to reattach, which is longer than the remaining length of the sleeve, so the fan receives a distorted inflow. The flanges around the fan cause additional small losses, estimated at $K \approx 0.1$–$0.25$ in total, which are included in $K_\text{se}$.
 
@@ -199,22 +199,22 @@ At the measured operating point ($Q_6 \approx 5.3\,\text{m}^3/\text{s}$) this gi
 **Calibration of $K_\text{se}$.** The measurement of 2026-11-17 at $n = 1400\,\text{rpm}$ gave a test-section velocity of $V_3 = 20.98\,\text{m/s}$ (pitot tube), at an electrical fan power of $7015\,\text{W}$. With all other coefficients as tabulated, the model reproduces this velocity for
 
 $$
-K_\text{se} = 4.12,
+K_\text{se} = 4.03,
 $$
 
-at which point $Q_6 = 5.28\,\text{m}^3/\text{s}$, $\phi = 0.63$ and $\Delta p_\text{cat} = 623\,\text{Pa}$. With $q_6 \approx 105\,\text{Pa}$, the fan section thus loses $K_6\,q_6 \approx 4.6 \times 105 \approx 490\,\text{Pa}$ internally. The corresponding air power, $Q_6\,\Delta p_\text{cat} \approx 3.3\,\text{kW}$, implies a fan efficiency of about 47%, which is plausible for this operating point.
+at which point $Q_6 = 5.28\,\text{m}^3/\text{s}$, $\phi = 0.63$ and $\Delta p_\text{cat} = 622\,\text{Pa}$. With $q_6 \approx 105\,\text{Pa}$, the fan section thus loses $K_6\,q_6 \approx 4.55 \times 105 \approx 480\,\text{Pa}$ internally. The corresponding air power, $Q_6\,\Delta p_\text{cat} \approx 3.3\,\text{kW}$, implies a fan efficiency of about 47%, which is plausible for this operating point.
 
-The calibration is sensitive to the measured velocity: the mean velocity derived from the contraction pressure drop, $V_3 \approx 20.4\,\text{m/s}$, gives $K_\text{se} = 5.2$.
+The calibration is sensitive to the measured velocity: the mean velocity derived from the contraction pressure drop, $V_3 \approx 20.4\,\text{m/s}$, gives $K_\text{se} = 5.1$.
 
 </Derivation>
 
 :::note Distinguishing inlet and outlet losses
-The measured pressures at P5 and P7 cannot distinguish a loss upstream of the fan (in the flexible sleeve) from a fan pressure deficit. Both give the same pressures at all current taps, but differ at the fan inlet: approximately $-670\,\text{Pa}$ for a sleeve loss versus $-190\,\text{Pa}$ for a fan deficit. A pressure tap at the fan inlet (node 6) would resolve this.
+The measured pressures at P5 and P7 cannot distinguish a loss upstream of the fan (in the flexible sleeve) from a fan pressure deficit. Both give the same pressures at all current taps, but differ at the fan inlet: approximately $-590\,\text{Pa}$ for a sleeve loss versus $-170\,\text{Pa}$ for a fan deficit. A pressure tap at the fan inlet (node 6) would resolve this.
 :::
 
 ### Settling chamber
 
-The settling chamber (section 1), which has a $1000\times1000\,\text{mm}$ square cross-section, contains two flow-conditioning elements in series: a honeycomb structure that straightens and de-swirls the approach flow, followed by $n_{\text{sc}}=3$ screens that break up large-scale turbulence into fine eddies that decay rapidly in the downstream contraction ([Barlow et al., 1999](/theory/references#barlow1999)).
+The settling chamber (section 1), which has a $1000\times1000\,\text{mm}$ square cross-section, contains two flow-conditioning elements in series: a honeycomb structure that straightens and de-swirls the approach flow, followed by $n_{\text{sc}}=4$ screens that break up large-scale turbulence into fine eddies that decay rapidly in the downstream contraction ([Barlow et al., 1999](/theory/references#barlow1999)).
 
 The total pressure-loss coefficient is the sum of the individual honeycomb and screen contributions:
 
@@ -268,7 +268,7 @@ where the approximation with $a_\text{sc} = 19$ is accurate to within 1% over $R
 | Cell length | $L_\text{hc}$ | 50 | mm |
 | Cell inscribed diameter | $d_\text{hc}$ | 5 | mm |
 | Developing-flow constant | $C_\text{hc}$ | 13.76 | — |
-| Number of screens | $n_\text{sc}$ | 3 | — |
+| Number of screens | $n_\text{sc}$ | 4 | — |
 | Screen wire diameter | $t_\text{sc}$ | 0.3 | mm |
 | Screen mesh gap size | $w_\text{sc}$ | 1.5 | mm |
 | Low-Reynolds screen parameter | $a_\text{sc}$ | 19 | — |
@@ -293,13 +293,13 @@ $$
 
 $$
 n_\text{sc}\!\left[\sigma_\text{sc} + \left(\frac{\sigma_\text{sc}}{\beta_\text{sc}}\right)^{\!2}\right]
-= 3 \times (0.306 + 0.194) = 1.50,
+= 4 \times (0.306 + 0.194) = 2.00,
 $$
 
 $$
 \frac{n_\text{sc}\,a_\text{sc}\,\sigma_\text{sc}\,\mu\,A_1}{\rho\,t_\text{sc}}
-= \frac{3 \times 19 \times 0.306 \times 1.789\times10^{-5} \times 1}{1.225 \times 3\times10^{-4}}
-= 0.85\,\text{m}^3/\text{s},
+= \frac{4 \times 19 \times 0.306 \times 1.789\times10^{-5} \times 1}{1.225 \times 3\times10^{-4}}
+= 1.13\,\text{m}^3/\text{s},
 $$
 
 $$
@@ -311,12 +311,12 @@ $$
 This gives
 
 $$
-K_1 = 1.50 + \frac{0.85}{Q_1} + \frac{2.35}{\sqrt{Q_1}},
+K_1 = 2.00 + \frac{1.13}{Q_1} + \frac{2.35}{\sqrt{Q_1}},
 $$
 
-with $Q_1$ in $\text{m}^3/\text{s}$. At $Q_1 = 5\,\text{m}^3/\text{s}$ the screens contribute $K_\text{sc} \approx 1.67$ and the honeycomb $K_\text{hc} \approx 1.05$.
+with $Q_1$ in $\text{m}^3/\text{s}$. At $Q_1 = 5\,\text{m}^3/\text{s}$ the screens contribute $K_\text{sc} \approx 2.23$ and the honeycomb $K_\text{hc} \approx 1.05$.
 
-Over $Q_1 = 2$–$7\,\text{m}^3/\text{s}$, this expression is within 6% of the result obtained with the full developing-flow correlation of [Shah (1978)](/theory/references#shah1978) and the exact $K_\text{Rn}$. The short-duct approximation for the honeycomb slightly underestimates the extra pressure drop at the cell entrance.
+Over $Q_1 = 2$–$7\,\text{m}^3/\text{s}$, this expression is within 5% of the result obtained with the full developing-flow correlation of [Shah (1978)](/theory/references#shah1978) and the exact $K_\text{Rn}$. The short-duct approximation for the honeycomb slightly underestimates the extra pressure drop at the cell entrance.
 
 </Derivation>
 
@@ -522,38 +522,32 @@ $$
 
 ### Vaned corners
 
-The three 90° vaned corners (sections 8, 10 and 12) redirect the flow using an array of $N_i$ turning vanes with the *SA070.61 profile* [(Sahlin & Johansson, 1991)](/theory/references#sahlin1991), chord $c = 162.6\,\text{mm}$.
+The three 90° vaned corners (sections 8, 10 and 12) redirect the flow using an array of $N_i$ turning vanes with the *SA070.61 profile* [(Sahlin & Johansson, 1991)](/theory/references#sahlin1991). The vanes in Corner 1 have a chord $c_i = 162.6\,\text{mm}$, and those in Corners 2 and 3 a chord $c_i = 210.7\,\text{mm}$.
 
-Each vane exerts a drag force $F_v = C_D\,q_i\,c\,W_i$ on the flow proportional to the upstream dynamic pressure $q_i$, where $W_i$ is the duct width. Wall friction is neglected. Summing over all $N_i$ vanes and dividing by the cross-sectional area $A_i = W_i^2$ gives the pressure drop coefficient
+Each vane exerts a drag force $F_v = C_D\,q_i\,c_i\,W_i$ on the flow proportional to the upstream dynamic pressure $q_i$, where $W_i$ is the duct width. Wall friction is neglected. Summing over all $N_i$ vanes and dividing by the cross-sectional area $A_i = W_i^2$ gives the pressure drop coefficient
 
 $$
-K_i = \frac{N_i\,F_v}{q_i\,A_i} = N_i\,C_D\,\frac{c}{W_i}.
+K_i = \frac{N_i\,F_v}{q_i\,A_i} = N_i\,C_D\,\frac{c_i}{W_i}.
 $$
 
 We adopt $C_D = 0.02$, the mid-range of $0.015$–$0.022$ reported by [Sahlin & Johansson (1991)](/theory/references#sahlin1991) for $\text{Re}_c \sim 10^4$–$10^5$.
 
 <Derivation title="Vaned-corner loss coefficients">
 
-Shared vane parameters:
-
-| Parameter | Symbol | Value | Unit |
-|-----------|--------|-------|------|
-| Vane chord | $c$ | 162.6 | mm |
-| Vane drag coefficient | $C_D$ | 0.02 | — |
-
-Corner geometry and vane counts as specified in the tunnel design:
+All vanes have the drag coefficient $C_D = 0.02$. Corner geometry, vane chords and vane counts as specified in the tunnel design:
 
 | Parameter | Section 8 | Section 10 | Section 12 |
 |:----------|:---------:|:----------:|:----------:|
 | Duct width $W_i$ [mm] | 701 | 1000 | 1000 |
-| Vane count $N_i$ | 9 | 13 | 13 |
+| Vane chord $c_i$ [mm] | 162.6 | 210.7 | 210.7 |
+| Vane count $N_i$ | 8 | 10 | 10 |
 
-Substituting into $K_i = N_i\,C_D\,c/W_i$:
+Substituting into $K_i = N_i\,C_D\,c_i/W_i$:
 
 | | Section 8 | Section 10 | Section 12 |
 |:---|:---:|:---:|:---:|
-| $N_i\,c/W_i$ | $9 \times 162.6/701 = 2.09$ | $13 \times 162.6/1000 = 2.11$ | $13 \times 162.6/1000 = 2.11$ |
-| $K_i = 0.02 \times N_i\,c/W_i$ | $0.0418$ | $0.0422$ | $0.0422$ |
+| $N_i\,c_i/W_i$ | $8 \times 162.6/701 = 1.86$ | $10 \times 210.7/1000 = 2.11$ | $10 \times 210.7/1000 = 2.11$ |
+| $K_i = 0.02 \times N_i\,c_i/W_i$ | $0.0371$ | $0.0421$ | $0.0421$ |
 
 </Derivation>
 
@@ -599,10 +593,10 @@ with $Q_{11}$ in $\text{m}^3/\text{s}$.
 Leakage through a gap or joint is modeled as orifice flow driven by the local gauge pressure $\Delta p_i = p_\text{atm} - p_i$,
 
 $$
-Q_{g,i} = C_d\,G_i\,\sqrt{\frac{2\,\Delta p_i}{\rho}},
+Q_{g,i} = C_d\,G_i\,\operatorname{sgn}(\Delta p_i)\sqrt{\frac{2\,|\Delta p_i|}{\rho}},
 $$
 
-where $G_i$ is the effective gap area, $C_d \approx 0.61$ the discharge coefficient for a sharp-edged orifice.
+where $G_i$ is the effective gap area, $C_d \approx 0.61$ the discharge coefficient for a sharp-edged orifice. Air enters the circuit where $\Delta p_i > 0$ and escapes where $\Delta p_i < 0$.
 
 For the pressure network model a linear leakage law of the form $Q_{g,i} = k_i\,\Delta p_i$ is required. Because there is no leakage at zero gauge pressure, a proportional model through the origin is physically consistent. The coefficient $k_i$ is chosen so that the linear model reproduces the orifice flow at the nominal operating pressure $\Delta p_i = q_i = \tfrac{1}{2}\rho V_i^2$:
 
