@@ -125,9 +125,18 @@ d_1 = \frac{\sqrt{2}\times701}{8+1} = 110.2~\mathrm{mm},
 d_{2,3} = \frac{\sqrt{2}\times1000}{10+1} = 128.6~\mathrm{mm}.
 $$
 
-These spacings correspond to spacing-to-chord ratios of $d/c = 0.68$ for Corner 1 and $0.61$ for Corners 2 and 3. Corners 2 and 3 thus match the reference ratio, while Corner 1 has a slightly larger spacing. The arrangement of Corner 1 is shown below.
+These spacings correspond to spacing-to-chord ratios of $d/c = 0.68$ for Corner 1 and $0.61$ for Corners 2 and 3. Corners 2 and 3 thus match the reference ratio, while Corner 1 has a slightly larger spacing. The arrangement of the vanes in Corner 1 (left) and in Corners 2 and 3 (right) is shown below, drawn to the same scale.
 
-<img src={require("@site/static/img/20260302_Corner_Vane_SA070-61_Large_curve_3_REVA02.jpg").default} alt="Arrangement of eight SA070.61 guide vanes in Corner 1." style={{display: "block", width: "100%", maxWidth: "320px", margin: "0 auto"}} />
+<div style={{display: "flex", alignItems: "flex-end", gap: "1rem", maxWidth: "700px", margin: "0 auto"}}>
+  <div style={{flex: "1492 1 0", textAlign: "center"}}>
+    <img src={require("@site/static/img/Corner_Vane_SA070-61_d_c_REVA15.png").default} alt="Arrangement of eight SA070.61 guide vanes in Corner 1, with a spacing-to-chord ratio of 0.68." style={{width: "100%"}} />
+    <div>Corner 1</div>
+  </div>
+  <div style={{flex: "2129 1 0", textAlign: "center"}}>
+    <img src={require("@site/static/img/Corner_Vane_SA070-61_corner23_REVA02.png").default} alt="Arrangement of ten SA070.61 guide vanes in Corners 2 and 3, with a spacing-to-chord ratio of 0.61." style={{width: "100%"}} />
+    <div>Corners 2 and 3</div>
+  </div>
+</div>
 
 ### Centrifugal fan
 
